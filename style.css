@@ -1,0 +1,456 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+
+  --background: #ffffff;
+  --surface: #f8fafc;
+
+  --text: #0f172a;
+  --text-light: #64748b;
+
+  --border: #e2e8f0;
+
+  --radius: 12px;
+
+  --shadow:
+    0 10px 25px rgba(0, 0, 0, 0.08);
+
+  --transition: 0.3s ease;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+[data-theme="dark"] {
+  --background: #0f172a;
+  --surface: #1e293b;
+
+  --text: #f8fafc;
+  --text-light: #cbd5e1;
+
+  --border: #334155;
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+
+  background: var(--background);
+
+  color: var(--text);
+
+  line-height: 1.7;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+}
+
+.skip-link:focus {
+  left: 20px;
+
+  background: white;
+
+  color: black;
+
+  padding: 10px 16px;
+
+  border-radius: 6px;
+
+  z-index: 9999;
+}
+
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+  width: min(1100px, 90%);
+  margin-inline: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  background: var(--surface);
+
+  border-bottom: 1px solid var(--border);
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 100;
+}
+
+.header-wrapper {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 1rem 0;
+
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.6rem;
+
+  font-weight: 700;
+}
+
+nav ul {
+  list-style: none;
+
+  display: flex;
+
+  gap: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+
+  color: var(--text);
+
+  font-weight: 500;
+
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+nav a[aria-current="page"] {
+  color: var(--primary);
+
+  font-weight: 700;
+}
+
+/* =========================
+   THEME BUTTON
+========================= */
+
+#themeToggle {
+  padding: 10px 14px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  background: var(--primary);
+
+  color: white;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+  min-height: 85vh;
+
+  display: grid;
+
+  place-items: center;
+
+  text-align: center;
+
+  padding: 4rem 0;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 700px;
+
+  margin-inline: auto;
+
+  color: var(--text-light);
+
+  font-size: 1.1rem;
+}
+
+.hero-btns {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 1rem;
+
+  margin-top: 2rem;
+
+  flex-wrap: wrap;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+  text-decoration: none;
+
+  padding: 0.9rem 1.5rem;
+
+  border-radius: var(--radius);
+
+  transition: var(--transition);
+
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--primary);
+
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  border: 2px solid var(--primary);
+
+  color: var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+
+  color: white;
+}
+
+/* =========================
+   PAGE HEADINGS
+========================= */
+
+main h1 {
+  text-align: center;
+
+  margin-top: 2rem;
+
+  margin-bottom: 2rem;
+}
+
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about-grid {
+  display: grid;
+
+  gap: 2rem;
+
+  padding-bottom: 4rem;
+}
+
+.about-card {
+  background: var(--surface);
+
+  padding: 2rem;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+}
+
+.about-card ul {
+  padding-left: 20px;
+}
+
+/* =========================
+   PROJECT PAGE
+========================= */
+
+.projects-grid {
+  display: grid;
+
+  gap: 2rem;
+
+  padding-bottom: 4rem;
+}
+
+.project-card {
+  background: var(--surface);
+
+  border-radius: var(--radius);
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow);
+
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+}
+
+.project-content {
+  padding: 1.5rem;
+}
+
+.project-content h2 {
+  margin-bottom: 10px;
+}
+
+/* =========================
+   CONTACT PAGE
+========================= */
+
+.contact-form {
+  max-width: 700px;
+
+  margin: auto;
+
+  padding-bottom: 4rem;
+}
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  margin-bottom: 1.5rem;
+}
+
+label {
+  margin-bottom: 8px;
+
+  font-weight: 600;
+}
+
+input,
+textarea {
+  padding: 12px;
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  background: var(--background);
+
+  color: var(--text);
+
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  border-top: 1px solid var(--border);
+
+  text-align: center;
+
+  padding: 2rem;
+
+  margin-top: 2rem;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (min-width: 768px) {
+
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 1024px) {
+
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero {
+    padding: 6rem 0;
+  }
+}
+
+/* =========================
+   MOBILE NAVIGATION
+========================= */
+
+@media (max-width: 767px) {
+
+  .header-wrapper {
+    flex-direction: column;
+
+    gap: 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+
+    align-items: center;
+  }
+}
